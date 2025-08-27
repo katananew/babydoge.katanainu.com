@@ -1,0 +1,731 @@
+[
+  {
+      "inputs": [
+          {
+              "internalType": "address",
+              "name": "_signerAddress",
+              "type": "address"
+          }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+  },
+  {
+      "anonymous": false,
+      "inputs": [
+          {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "totalCost",
+              "type": "uint256"
+          },
+          {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "katanaShare",
+              "type": "uint256"
+          },
+          {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "babyDogeShare",
+              "type": "uint256"
+          }
+      ],
+      "name": "MintWithOutReferral",
+      "type": "event"
+  },
+  {
+      "anonymous": false,
+      "inputs": [
+          {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "totalCost",
+              "type": "uint256"
+          },
+          {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "refShare",
+              "type": "uint256"
+          },
+          {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "katanaShare",
+              "type": "uint256"
+          },
+          {
+              "indexed": false,
+              "internalType": "uint256",
+              "name": "babyDogeShare",
+              "type": "uint256"
+          },
+          {
+              "indexed": false,
+              "internalType": "string",
+              "name": "_refCode",
+              "type": "string"
+          },
+          {
+              "indexed": false,
+              "internalType": "address",
+              "name": "_refAddress",
+              "type": "address"
+          }
+      ],
+      "name": "MintWithReferral",
+      "type": "event"
+  },
+  {
+      "anonymous": false,
+      "inputs": [
+          {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "role",
+              "type": "bytes32"
+          },
+          {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "previousAdminRole",
+              "type": "bytes32"
+          },
+          {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "newAdminRole",
+              "type": "bytes32"
+          }
+      ],
+      "name": "RoleAdminChanged",
+      "type": "event"
+  },
+  {
+      "anonymous": false,
+      "inputs": [
+          {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "role",
+              "type": "bytes32"
+          },
+          {
+              "indexed": true,
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+          },
+          {
+              "indexed": true,
+              "internalType": "address",
+              "name": "sender",
+              "type": "address"
+          }
+      ],
+      "name": "RoleGranted",
+      "type": "event"
+  },
+  {
+      "anonymous": false,
+      "inputs": [
+          {
+              "indexed": true,
+              "internalType": "bytes32",
+              "name": "role",
+              "type": "bytes32"
+          },
+          {
+              "indexed": true,
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+          },
+          {
+              "indexed": true,
+              "internalType": "address",
+              "name": "sender",
+              "type": "address"
+          }
+      ],
+      "name": "RoleRevoked",
+      "type": "event"
+  },
+  {
+      "anonymous": false,
+      "inputs": [
+          {
+              "indexed": false,
+              "internalType": "address",
+              "name": "_setSigner",
+              "type": "address"
+          }
+      ],
+      "name": "SetSignerAddress",
+      "type": "event"
+  },
+  {
+      "inputs": [],
+      "name": "DEFAULT_ADMIN_ROLE",
+      "outputs": [
+          {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [],
+      "name": "MINTER_ROLE",
+      "outputs": [
+          {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+          },
+          {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+          }
+      ],
+      "name": "claim",
+      "outputs": [
+          {
+              "internalType": "bool",
+              "name": "isClaimed",
+              "type": "bool"
+          },
+          {
+              "internalType": "bool",
+              "name": "isMinter",
+              "type": "bool"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [],
+      "name": "claimNftAddress",
+      "outputs": [
+          {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "uint256",
+              "name": "id",
+              "type": "uint256"
+          },
+          {
+              "internalType": "uint256",
+              "name": "currentConfigId",
+              "type": "uint256"
+          },
+          {
+              "internalType": "bytes",
+              "name": "data",
+              "type": "bytes"
+          }
+      ],
+      "name": "freeClaim",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+          }
+      ],
+      "name": "freeClaimConfigs",
+      "outputs": [
+          {
+              "internalType": "address",
+              "name": "giveawayNftAddress",
+              "type": "address"
+          },
+          {
+              "internalType": "address",
+              "name": "tokenGatedNftAddress",
+              "type": "address"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [],
+      "name": "getChainID",
+      "outputs": [
+          {
+              "internalType": "uint256",
+              "name": "",
+              "type": "uint256"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "bytes32",
+              "name": "role",
+              "type": "bytes32"
+          }
+      ],
+      "name": "getRoleAdmin",
+      "outputs": [
+          {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [],
+      "name": "getSigner",
+      "outputs": [
+          {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "bytes32",
+              "name": "role",
+              "type": "bytes32"
+          },
+          {
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+          }
+      ],
+      "name": "grantRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "bytes32",
+              "name": "role",
+              "type": "bytes32"
+          },
+          {
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+          }
+      ],
+      "name": "hasRole",
+      "outputs": [
+          {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [],
+      "name": "isClaimActive",
+      "outputs": [
+          {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [],
+      "name": "isPublicSaleActive",
+      "outputs": [
+          {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "bytes32",
+              "name": "",
+              "type": "bytes32"
+          }
+      ],
+      "name": "isUsedSignatures",
+      "outputs": [
+          {
+              "internalType": "uint8",
+              "name": "",
+              "type": "uint8"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "uint256[]",
+              "name": "swordId",
+              "type": "uint256[]"
+          },
+          {
+              "internalType": "uint256[]",
+              "name": "characterId",
+              "type": "uint256[]"
+          },
+          {
+              "internalType": "uint256",
+              "name": "nonce",
+              "type": "uint256"
+          },
+          {
+              "internalType": "string",
+              "name": "referrerCode",
+              "type": "string"
+          },
+          {
+              "internalType": "address",
+              "name": "swordCollection",
+              "type": "address"
+          },
+          {
+              "internalType": "address",
+              "name": "babyDogeCollection",
+              "type": "address"
+          },
+          {
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+          },
+          {
+              "internalType": "address",
+              "name": "referrerAddress",
+              "type": "address"
+          },
+          {
+              "internalType": "bool",
+              "name": "isWhitelistMint",
+              "type": "bool"
+          },
+          {
+              "internalType": "bool",
+              "name": "isReferred",
+              "type": "bool"
+          },
+          {
+              "components": [
+                  {
+                      "internalType": "uint8",
+                      "name": "v",
+                      "type": "uint8"
+                  },
+                  {
+                      "internalType": "bytes32",
+                      "name": "r",
+                      "type": "bytes32"
+                  },
+                  {
+                      "internalType": "bytes32",
+                      "name": "s",
+                      "type": "bytes32"
+                  }
+              ],
+              "internalType": "struct BabyDogeLootBox.Proof",
+              "name": "_proof",
+              "type": "tuple"
+          }
+      ],
+      "name": "lootBox",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "uint256[]",
+              "name": "Ids",
+              "type": "uint256[]"
+          },
+          {
+              "internalType": "uint256",
+              "name": "nonce",
+              "type": "uint256"
+          },
+          {
+              "internalType": "string",
+              "name": "referrerCode",
+              "type": "string"
+          },
+          {
+              "internalType": "address",
+              "name": "collectionAddress",
+              "type": "address"
+          },
+          {
+              "internalType": "address",
+              "name": "to",
+              "type": "address"
+          },
+          {
+              "internalType": "address",
+              "name": "referrerAddress",
+              "type": "address"
+          },
+          {
+              "internalType": "bool",
+              "name": "isWhitelistMint",
+              "type": "bool"
+          },
+          {
+              "internalType": "bool",
+              "name": "isReferred",
+              "type": "bool"
+          },
+          {
+              "components": [
+                  {
+                      "internalType": "uint8",
+                      "name": "v",
+                      "type": "uint8"
+                  },
+                  {
+                      "internalType": "bytes32",
+                      "name": "r",
+                      "type": "bytes32"
+                  },
+                  {
+                      "internalType": "bytes32",
+                      "name": "s",
+                      "type": "bytes32"
+                  }
+              ],
+              "internalType": "struct BabyDogeLootBox.Proof",
+              "name": "_proof",
+              "type": "tuple"
+          }
+      ],
+      "name": "mintSingleCollection",
+      "outputs": [],
+      "stateMutability": "payable",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+          }
+      ],
+      "name": "referral",
+      "outputs": [
+          {
+              "internalType": "string",
+              "name": "refCode",
+              "type": "string"
+          },
+          {
+              "internalType": "uint256",
+              "name": "totalEarned",
+              "type": "uint256"
+          },
+          {
+              "internalType": "uint256",
+              "name": "totalMinted",
+              "type": "uint256"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "bytes32",
+              "name": "role",
+              "type": "bytes32"
+          },
+          {
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+          }
+      ],
+      "name": "renounceRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "bytes32",
+              "name": "role",
+              "type": "bytes32"
+          },
+          {
+              "internalType": "address",
+              "name": "account",
+              "type": "address"
+          }
+      ],
+      "name": "revokeRole",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "uint256",
+              "name": "configId",
+              "type": "uint256"
+          },
+          {
+              "internalType": "address",
+              "name": "giveawayNftAddress",
+              "type": "address"
+          },
+          {
+              "internalType": "address",
+              "name": "tokenGatedNftAddress",
+              "type": "address"
+          },
+          {
+              "internalType": "uint256[]",
+              "name": "requiredTokenIds",
+              "type": "uint256[]"
+          }
+      ],
+      "name": "setFreeClaimConfig",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "address",
+              "name": "_signer",
+              "type": "address"
+          }
+      ],
+      "name": "setSigner",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+  },
+  {
+      "inputs": [],
+      "name": "signer",
+      "outputs": [
+          {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [
+          {
+              "internalType": "bytes4",
+              "name": "interfaceId",
+              "type": "bytes4"
+          }
+      ],
+      "name": "supportsInterface",
+      "outputs": [
+          {
+              "internalType": "bool",
+              "name": "",
+              "type": "bool"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [],
+      "name": "toggleClaim",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+  },
+  {
+      "inputs": [],
+      "name": "tokenGatedAddress",
+      "outputs": [
+          {
+              "internalType": "address",
+              "name": "",
+              "type": "address"
+          }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+  },
+  {
+      "inputs": [],
+      "name": "tooglePublicSale",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+  }
+]
